@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="description" content="Check the current weather and seven-day forecast for any city."/>
+        <title>Weatherly — Forecast</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <main class="app">
+            <header class="app-header">
+                <div>
+                    <p class="eyebrow">Your daily outlook</p>
+                    <h1>Weatherly</h1>
+                </div>
+                <span class="brand-icon" aria-hidden="true">☀</span>
+            </header>
+
+            <form id="search-form" role="search">
+                <label for="city-input" class="sr-only">Search for a city</label>
+                <input type="text" id="city-input" placeholder="Search a city..." autocomplete="off" required/>
+                <button type="submit" aria-label="Search weather">
+                    <span aria-hidden="true">⌕</span>
+                    <span>Search</span>
+                </button>
+            </form>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+            <section id="weather" hidden>
+                <div class="current-header">
+                    <div>
+                        <p class="location-label">Current weather</p>
+                        <h2 id="city-name"></h2>
+                    </div>
+                    <button id="unit-toggle" type="button" aria-label="Switch temperature unit">°F</button>
+                </div>
+
+                <div class="current-weather">
+                    <div class="weather-main">
+                        <span id="weather-icon" class="weather-icon" aria-hidden="true">☀</span>
+                        <p id="temp"></p>
+                    </div>
+                    <p id="condition"></p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail">
+                        <span class="detail-icon" aria-hidden="true">💧</span>
+                        <div>
+                            <span>Humidity</span>
+                            <strong id="humidity"></strong>
+                        </div>
+                    </div>
+                    <div class="detail">
+                        <span class="detail-icon" aria-hidden="true">≋</span>
+                        <div>
+                            <span>Wind</span>
+                            <strong id="wind"></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-header">
+                    <h3>7-day forecast</h3>
+                    <span>Daily outlook</span>
+                </div>
+                <div id="forecast" class="forecast-grid"></div>
+            </section>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+</html>
